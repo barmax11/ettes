@@ -11,29 +11,45 @@
 # ○ 1. колір
 # ○ 2. колір
 
-colors = ["black", "yellow", "blue"]
+# colors = ["black", "yellow", "blue"]
+#
+# for color in colors:
+#     print(color)
+#
+# for color in colors:
+#     if color[0] == "b":
+#         print(color)
+#
+# for color in colors:
+#     if len(color) > 5:
+#         print(color)
+#
+# colors.append("red")
+# colors.append("green")
+# colors.append("purple")
+#
+# for i in range(len(colors)):
+#     colors[i] = colors[i].upper()
+#
+# colors.remove("BLUE")
+#
+# colors.sort()
+#
+# for i in range(len(colors)):
+#     print(f"{i + 1}. {colors[i]}")
 
-for color in colors:
-    print(color)
 
-for color in colors:
-    if color[0] == "b":
-        print(color)
+# Завдання 2
+# Користувач вводить слова через пропуск. Потрібно до
+# кожного слова добавити ** на початку та в кінці і вивести
+# результат через кому.
+# Приклад: **яблуко**, **груша**, **персик**
 
-for color in colors:
-    if len(color) > 5:
-        print(color)
+words = input("Введіть слова через пробіл :").split()
 
-colors.append("red")
-colors.append("green")
-colors.append("purple")
+result = []
 
-for i in range(len(colors)):
-    colors[i] = colors[i].upper()
+for word in words:
+    result.append(f"**{word}**")
 
-colors.remove("BLUE")
-
-colors.sort()
-
-for i in range(len(colors)):
-    print(f"{i + 1}. {colors[i]}")
+print(", ".join(result))
