@@ -65,15 +65,101 @@
 # відповідну ціну.
 # Виправіть помилку в коді
 
+# products = ["хліб", "молоко", "сир", "яблука", "кава"]
+# prices = [20.5, 28.0, 120.0, 45.3, 89.9]
+#
+# product = input("Введіть назву товару: ")
+#
+# for i in range(len(products)):
+#     if product == products[i]:
+#         price = prices[i]
+#         print(f"Ціна товару {product}: {price} грн")
+#         break
+# else:
+#     print("Такого товару немає в списку.")
+
+# Завдання 4
+# На основі попереднього завдання створіть консольну
+# програму магазину. Функціонал:
+# ● додати товар до кошика
+# ● видалити товар з кошика
+# ● вивести загальну ціну
+# ● очистити кошик
+# ● добавити новий товар у магазин
+# ● вихід
+# Для цього створіть список counts де зберігатимуться
+# кількості відповідних товарів у кошику
+
 products = ["хліб", "молоко", "сир", "яблука", "кава"]
 prices = [20.5, 28.0, 120.0, 45.3, 89.9]
 
-product = input("Введіть назву товару: ")
+counts = [0, 0, 0, 0, 0]
 
-for i in range(len(products)):
-    if product == products[i]:
-        price = prices[i]
-        print(f"Ціна товару {product}: {price} грн")
+while True:
+    print("\n--- МАГАЗИН ---")
+    print("1. Додати товар до кошика")
+    print("2. Видалити товар з кошика")
+    print("3. Вивести загальну ціну")
+    print("4. Очистити кошик")
+    print("5. Додати новий товар у магазин")
+    print("6. Вихід")
+
+    choice = input("Виберіть дію :")
+
+    if choice == "1":
+        print("\n--- ТОВАРИ МАГАЗИНУ ---")
+
+        for i in range(len(products)):
+            print(f"{i + 1}. {products[i]} — {prices[i]} грн")
+
+        product = input("Введіть назву товару: ")
+
+        for i in range(len(products)):
+            if product == products[i]:
+                counts[i] += 1
+                print("Товар додано до кошика!")
+                break
+        else:
+            print("Такого товару немає в магазині.")
+
+    elif choice == "2":
+        product = input("Введіть назву товару: ")
+
+        for i in range(len(products)):
+            if product == products[i]:
+                if counts > 0:
+                    counts[i] -= 1
+                    print("Товар видалено з кошика")
+                else:
+                    print("Цього товару немає в кошику")
+                break
+    elif choice == "3":
+        total = 0
+
+        for i in range(len(products)):
+            total += prices[i] * counts[i]
+
+        print(f"Загальна ціна: {total} грн")
+
+    elif choice == "4":
+        for i in range(len(counts)):
+            counts[i] = 0
+
+        print("Кошик очищено")
+
+    elif choice == "5":
+        product = input("Введіть назву нового товару: ")
+        price = float(input("Введіть ціну нового товару: "))
+
+        products.append(product)
+        prices.append(price)
+        counts.append(0)
+
+        print("Новий товар додано до магазину")
+
+    elif choice == "6":
+        print("Дякуємо за покупку")
         break
-else:
-    print("Такого товару немає в списку.")
+
+    else:
+        print("Неправильна команда")
