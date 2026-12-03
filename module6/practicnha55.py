@@ -60,3 +60,5 @@ for i in range(len(bad_passwords)):
         hidden_passwords.append(hidden)
 
 print(hidden_passwords)
+
+#
