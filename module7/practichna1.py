@@ -26,4 +26,16 @@
 # доставка безкоштовна
 # ● якщо менше – доставка 80 грн
 # Результат: число, вартість доставки
-# Розставте рядки коду у правильному порядку
+# Розставте рядки коду у правильному порядку\
+
+# def calculate_delivery(order_price):
+#     if order_price >= 1000:
+#         result = 0
+#
+#     else:
+#         result = 80
+#
+#     return result
+#
+# delivery = calculate_delivery(1500)
+# print(delivery)
