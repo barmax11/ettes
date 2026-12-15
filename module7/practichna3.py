@@ -46,29 +46,89 @@
 # ● bool – з собою чи в закладі, за замовчуванням False
 
 
-def order(
-    name: str,
-    size: str,
-    milk: str = "без молока",
-    sugar: int = 0,
-    takeaway: bool = False,
+# def order(
+#     name: str,
+#     size: str,
+#     milk: str = "без молока",
+#     sugar: int = 0,
+#     takeaway: bool = False,
+# ) -> None:
+#     print(name)
+#     print(f"{size} розмір")
+#
+#     if sugar == 0:
+#         print(f"{milk}, без цукру")
+#     else:
+#         print(f"{milk}, {sugar} ложки цукру")
+#
+#     if takeaway:
+#         print("з собою")
+#     else:
+#         print("в закладі")
+#
+#
+# order("лате", "середній", "вівсяне", 2, "з собою")
+#
+# print()
+#
+# order("капучино", "великий")
+
+# Завдання 3
+# Напишіть функцію, яка повертає список речей для
+# подорожі.
+# Параметри:
+# ● int – кількість днів
+# ● str – пора року, за замовчуванням літо
+# ● list – список необхідних речей, за замовчуванням
+# паспорт, зарядка, гроші
+# ● list – список додаткових речей, за замовчуванням
+# порожній список
+# Результат: список з усіма необхідними речами
+# Логіка:
+# ● мають бути усі необхідні речі
+# ● якщо надворі літо, взяти сонцезахисний крем та
+# окуляри
+# ● якщо надворі зима, взяти шапку та рукавиці
+# ● якщо надворі осінь, взяти дощовик
+# ● якщо поїздка більше ніж на тиждень, взяти
+# додатковий одяг
+# ● якщо ще немає, додати додаткові речі
+# Відтестуйте цю функцію з різними наборами
+# параметрів та переконайтесь що вона не змінює списки
+# які ви передаєте як параметри
+
+
+def list_of_journey(
+    days: int, season: str = "літо", necessary: list = None, additional: list = None
 ):
-    print(name)
-    print(f"{size} розмір")
+    if necessary is None:
+        necessary = ["паспорт", "зарядка", "гроші"]
 
-    if sugar == 0:
-        print(f"{milk}, без цукру")
-    else:
-        print(f"{milk}, {sugar} ложки цукру")
+    if additional is None:
+        additional = []
 
-    if takeaway:
-        print("з собою")
-    else:
-        print("в закладі")
+    things = necessary + additional
+
+    if season == "зима":
+        things.append("куртка")
+        things.append("шапка")
+        things.append("рукавиці")
+    elif season == "літо":
+        things.append("сонце захисні окуляри")
+        things.append("сонце захисний крем")
+    elif season == "осінь":
+        things.append("дощовик")
+
+    if days >= 7:
+        things.append("додатковий одяг")
+
+    return things
 
 
-order("лате", "середній", "вівсяне", 2, "з собою")
+result = list_of_journey(10, "зима", additional=["книга", "навушники"])
 
-print()
+print(result)
 
-order("капучино", "великий")
+result1 = list_of_journey(30, "осінь", additional=["ніц"])
+
+print(result1)
