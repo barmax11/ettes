@@ -23,3 +23,31 @@
 # ● str – символ для заповнення
 # ● bool - логічна змінна(назвіть її is_full) чи квадрат має
 # бути заповненим
+
+# def square(width: int, symbol: str, is_full: bool):
+#     if is_full:
+#         for i in range(width):
+#             for x in range(width):
+#                 print(symbol, end="")
+#             print()
+#
+#     else:
+#         for i in range(width):
+#             for x in range(width):
+#
+#                 if i == 0 or i == width - 1:
+#                     print(symbol, end="")
+#
+#                 elif x == 0 or x == width -1:
+#                     print(symbol, end="")
+#
+#                 else:
+#                     print(" ", end="")
+#
+#             print()
+#
+#
+#
+#
+#
+# square(5, "%", False)
