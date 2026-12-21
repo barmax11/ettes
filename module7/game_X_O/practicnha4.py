@@ -54,6 +54,18 @@ def make_move(field: list[list[str]], player: str) -> None:
 
 
 def check_winner(field: list[list[str]]) -> str:
+    """
+    Перевіряє, чи є переможець у грі.
+
+    Перевіряє всі рядки, стовпчики та діагоналі.
+    Якщо знаходить три однакові символи, повертає переможця.
+
+    Параметри:
+        field (list[list[str]]): Ігрове поле.
+
+    Повертає:
+        str: Символ переможця ("X" або "O"), або "" якщо переможця немає.
+    """
     if field[0][0] == field[0][1] == field[0][2] != "":
         return field[0][0]
 
@@ -82,6 +94,17 @@ def check_winner(field: list[list[str]]) -> str:
 
 
 def computer_move(field: list[list[str]]) -> None:
+    """
+    Виконує випадковий хід комп'ютера.
+
+    Знаходить усі вільні клітинки та випадково вибирає одну.
+
+    Параметри:
+        field (list[list[str]]): Ігрове поле.
+
+    Повертає:
+        None.
+    """
     empty_cells = []
 
     for i in range(3):
@@ -95,6 +118,17 @@ def computer_move(field: list[list[str]]) -> None:
 
 
 def is_draw(field: list[list[str]]) -> bool:
+    """
+    Перевіряє, чи завершилася гра нічиєю.
+
+    Перевіряє, чи залишилися на полі порожні клітинки.
+
+    Параметри:
+        field (list[list[str]]): Ігрове поле.
+
+    Повертає:
+        bool: True, якщо поле заповнене, інакше False.
+    """
     for i in range(3):
         for x in range(3):
             if field[i][x] == "":
@@ -104,6 +138,17 @@ def is_draw(field: list[list[str]]) -> bool:
 
 
 def print_game_field(field: list[list[str]]) -> None:
+    """
+    Виводить ігрове поле в консоль.
+
+    Кожен рядок виводиться окремо, а клітинки розділяються символом "|".
+
+    Параметри:
+        field (list[list[str]]): Ігрове поле.
+
+    Повертає:
+        None.
+    """
     for row in field:
         print(" | ".join(row))
 
